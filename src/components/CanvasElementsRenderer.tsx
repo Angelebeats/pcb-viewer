@@ -186,7 +186,11 @@ export const CanvasElementsRenderer = (props: CanvasElementsRendererProps) => {
               ? primitive._element?.pcb_port_id!
               : "pcb_trace_id" in primitive._element
                 ? primitive._element?.pcb_trace_id!
-                : "",
+                : "pcb_via_id" in primitive._element
+                  ? (primitive._element as any).pcb_via_id!
+                  : "pcb_plated_hole_id" in primitive._element
+                    ? (primitive._element as any).pcb_plated_hole_id!
+                    : "",
           )
           primitiveIdsInMousedOverNet.push(
             ...connectivityMap.getIdsConnectedToNet(connectedPrimitivesList!),

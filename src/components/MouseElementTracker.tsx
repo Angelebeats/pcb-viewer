@@ -86,7 +86,7 @@ const getPrimitivesUnderPoint = (
       )
 
       const lineWidth = primitive.width || 0.5
-      const detectionThreshold = Math.max(lineWidth * 25, 2) / transform!.a
+      const detectionThreshold = Math.max(lineWidth, 10 / transform!.a)
 
       if (distance < detectionThreshold) {
         newMousedPrimitives.push(primitive)
